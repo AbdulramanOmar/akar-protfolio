@@ -175,7 +175,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
   {
     id: 'flipside',
     index: '06',
-    titleAr: 'منصة FlipSide للصحة النفسية والعافية',
+    titleAr: 'منصة FlipSide للصحة النفسية ',
     titleEn: 'FlipSide — Mental Wellness & Therapy',
     categoryAr: 'منصة صحية ثنائية اللغة ولوحة تحكم',
     categoryEn: 'WELLNESS PLATFORM & DASHBOARD',
