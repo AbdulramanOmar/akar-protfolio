@@ -117,7 +117,7 @@ export function ProjectImageSlider({
           e.stopPropagation();
           goPrev();
         }}
-        className="absolute left-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#050508]/80 text-[#F7F7FF] backdrop-blur-md transition-all hover:border-[#00C8FF] hover:bg-[#050508]"
+        className="absolute left-2.5 sm:left-3 top-1/2 z-20 flex h-8 w-8 sm:h-9 sm:w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#050508]/80 text-[#F7F7FF] backdrop-blur-md transition-all hover:border-[#00C8FF] hover:bg-[#050508]"
       >
         <ChevronLeft className="h-4 w-4" />
       </button>
@@ -129,15 +129,15 @@ export function ProjectImageSlider({
           e.stopPropagation();
           goNext();
         }}
-        className="absolute right-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#050508]/80 text-[#F7F7FF] backdrop-blur-md transition-all hover:border-[#00C8FF] hover:bg-[#050508]"
+        className="absolute right-2.5 sm:right-3 top-1/2 z-20 flex h-8 w-8 sm:h-9 sm:w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#050508]/80 text-[#F7F7FF] backdrop-blur-md transition-all hover:border-[#00C8FF] hover:bg-[#050508]"
       >
         <ChevronRight className="h-4 w-4" />
       </button>
 
       {/* Slide Counter & Interactive Pagination Dots */}
       <div
-        className={`absolute z-20 flex items-center gap-2 rounded-full border border-white/15 bg-[#050508]/85 px-2.5 py-1.5 backdrop-blur-md ${
-          variant === 'modal' ? 'bottom-4 left-1/2 -translate-x-1/2' : 'bottom-4 left-4'
+        className={`absolute z-20 flex items-center gap-2 rounded-full border border-white/15 bg-[#050508]/85 px-2.5 py-1 sm:py-1.5 backdrop-blur-md ${
+          variant === 'modal' ? 'bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2' : 'bottom-3 left-3 sm:bottom-4 sm:left-4'
         }`}
         onClick={(e) => e.stopPropagation()}
       >

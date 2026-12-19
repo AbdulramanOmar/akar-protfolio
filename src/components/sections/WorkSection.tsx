@@ -131,7 +131,7 @@ export function WorkSection() {
       {/* Pinned Horizontal Container on Desktop / Vertical on Mobile */}
       <div
         ref={triggerRef}
-        className="relative flex flex-col justify-between overflow-hidden py-20 lg:h-screen lg:py-0 lg:pt-20 lg:pb-8"
+        className="relative flex flex-col justify-between overflow-hidden py-14 sm:py-20 lg:h-screen lg:py-0 lg:pt-20 lg:pb-8"
       >
         <div
           aria-hidden="true"
@@ -140,18 +140,18 @@ export function WorkSection() {
 
         {/* Header Strip */}
         <div className="relative z-20 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.08] pb-4 sm:pb-5">
             <div>
-              <div className="mb-2 flex items-center gap-3">
-                <span className="font-mono text-xs text-[#00C8FF]">02 // SELECTED WORK</span>
-                <span className="h-px w-8 bg-[#00C8FF]/50" />
-                <span className="text-xs text-[#9999AD]">مشاريع وأنظمة حقيقية</span>
+              <div className="mb-1.5 sm:mb-2 flex items-center gap-2.5 sm:gap-3">
+                <span className="font-mono text-[11px] sm:text-xs text-[#00C8FF]">02 // SELECTED WORK</span>
+                <span className="h-px w-6 sm:w-8 bg-[#00C8FF]/50" />
+                <span className="text-[11px] sm:text-xs text-[#9999AD]">مشاريع وأنظمة حقيقية</span>
               </div>
               <SplitText
                 as="h2"
                 mode="words"
                 text="أَعْمَالٌ وَمَنْظُومَاتٌ مُخْتَارَة"
-                className="font-display text-3xl sm:text-5xl font-black leading-[1.38] py-1 text-[#F7F7FF]"
+                className="font-display text-2xl sm:text-5xl font-black leading-[1.35] py-1 text-[#F7F7FF]"
               />
             </div>
 
@@ -167,11 +167,11 @@ export function WorkSection() {
         </div>
 
         {/* Horizontal Track (dir="ltr" ensures smooth left-to-right GSAP translation while card internals stay dir="rtl") */}
-        <div className="relative z-10 mt-10 lg:mt-0 lg:flex lg:flex-1 lg:items-center overflow-visible">
+        <div className="relative z-10 mt-7 sm:mt-10 lg:mt-0 lg:flex lg:flex-1 lg:items-center overflow-visible">
           <div
             ref={trackRef}
             dir="rtl"
-            className="flex flex-col gap-8 px-4 sm:px-6 lg:w-max lg:flex-row lg:items-center lg:gap-9 lg:px-16"
+            className="flex flex-col gap-5 sm:gap-8 px-4 sm:px-6 lg:w-max lg:flex-row lg:items-center lg:gap-9 lg:px-16"
           >
             {SELECTED_PROJECTS.map((project) => (
               <article
@@ -180,10 +180,10 @@ export function WorkSection() {
                 data-cursor="project"
                 data-cursor-label="استكشف"
                 onClick={() => setSelectedProject(project)}
-                className="work-project-card group relative flex w-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0B0B14]/90 transition-all duration-500 hover:border-[#00C8FF]/50 lg:h-[62vh] lg:min-h-[450px] lg:max-h-[570px] lg:w-[58vw] lg:max-w-[840px] lg:flex-row cursor-pointer shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
+                className="work-project-card group relative flex w-full flex-col overflow-hidden rounded-2xl sm:rounded-3xl border border-white/10 bg-[#0B0B14]/90 transition-all duration-500 hover:border-[#00C8FF]/50 lg:h-[62vh] lg:min-h-[450px] lg:max-h-[570px] lg:w-[58vw] lg:max-w-[840px] lg:flex-row cursor-pointer shadow-[0_24px_80px_rgba(0,0,0,0.65)]"
               >
                 {/* Visual Showcase Image / Slider Side */}
-                <div className="relative h-64 sm:h-80 lg:h-full lg:w-[52%] overflow-hidden bg-[#050508]">
+                <div className="relative h-48 sm:h-72 lg:h-full lg:w-[52%] overflow-hidden bg-[#050508]">
                   <ProjectImageSlider
                     images={getProjectImages(project)}
                     alt={`${project.titleAr} - ${project.titleEn}`}
@@ -198,74 +198,76 @@ export function WorkSection() {
                   />
 
                   {/* Top floating project code */}
-                  <div className="pointer-events-none absolute top-4 right-4 z-10 flex items-center gap-2 rounded-full border border-white/15 bg-[#050508]/80 px-3.5 py-1.5 backdrop-blur-md">
+                  <div className="pointer-events-none absolute top-3 right-3 sm:top-4 sm:right-4 z-10 flex items-center gap-1.5 sm:gap-2 rounded-full border border-white/15 bg-[#050508]/80 px-2.5 py-1 sm:px-3.5 sm:py-1.5 backdrop-blur-md">
                     <span
-                      className="h-2 w-2 rounded-full"
+                      className="h-1.5 w-1.5 sm:h-2 sm:w-2 rounded-full"
                       style={{
                         backgroundColor: project.accent,
                         boxShadow: `0 0 10px ${project.accent}`,
                       }}
                     />
-                    <span className="font-mono text-[11px] font-bold text-[#F7F7FF]" dir="ltr">
+                    <span className="font-mono text-[10px] sm:text-[11px] font-bold text-[#F7F7FF]" dir="ltr">
                       PRJ // {project.index}
                     </span>
                   </div>
 
                   {/* Year badge */}
-                  <div className="pointer-events-none absolute bottom-4 right-4 z-10 rounded-full border border-white/10 bg-[#050508]/80 px-3 py-1 font-mono text-[11px] text-[#9999AD] backdrop-blur-md">
+                  <div className="pointer-events-none absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-10 rounded-full border border-white/10 bg-[#050508]/80 px-2.5 py-0.5 sm:px-3 sm:py-1 font-mono text-[10px] sm:text-[11px] text-[#9999AD] backdrop-blur-md">
                     {project.year}
                   </div>
                 </div>
 
                 {/* Details Side */}
-                <div className="relative flex flex-1 flex-col justify-between p-6 sm:p-8">
-                  <div className="space-y-4">
+                <div className="relative flex flex-1 flex-col justify-between p-4 sm:p-6 lg:p-8">
+                  <div className="space-y-3 sm:space-y-4">
                     <div>
                       <span
-                        className="font-mono text-[11px] font-semibold tracking-[0.18em]"
+                        className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.14em] sm:tracking-[0.18em]"
                         style={{ color: project.accent }}
                         dir="ltr"
                       >
                         {project.categoryEn}
                       </span>
-                      <h3 className="mt-1.5 font-display text-2xl sm:text-3xl font-black leading-[1.35] text-[#F7F7FF]">
+                      <h3 className="mt-1 sm:mt-1.5 font-display text-lg sm:text-2xl lg:text-3xl font-black leading-[1.35] text-[#F7F7FF]">
                         {project.titleAr}
                       </h3>
-                      <p className="mt-0.5 font-latin text-xs font-medium text-[#9999AD]" dir="ltr">
+                      <p className="mt-0.5 font-latin text-[11px] sm:text-xs font-medium text-[#9999AD]" dir="ltr">
                         {project.titleEn}
                       </p>
                     </div>
 
-                    <p className="text-sm leading-relaxed text-[#9999AD]">
+                    <p className="hidden md:block text-sm leading-relaxed text-[#9999AD]">
                       {project.descriptionAr}
                     </p>
 
                     {/* Telemetry Metrics */}
-                    <div className="grid grid-cols-3 gap-2.5 pt-1">
+                    <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 pt-0.5 sm:pt-1">
                       {project.metrics.map((m) => (
                         <div
                           key={m.labelAr}
-                          className="rounded-2xl border border-white/[0.08] bg-[#050508]/75 p-2.5 text-center"
+                          className="rounded-xl sm:rounded-2xl border border-white/[0.08] bg-[#050508]/75 p-2 sm:p-2.5 text-center"
                         >
                           <div
-                            className="font-mono text-xs sm:text-sm font-bold text-[#F7F7FF]"
+                            className="font-mono text-[11px] sm:text-sm font-bold text-[#F7F7FF] truncate"
                             dir="ltr"
                           >
                             {m.value}
                           </div>
-                          <div className="mt-0.5 text-[10px] text-[#9999AD]">{m.labelAr}</div>
+                          <div className="mt-0.5 text-[9px] sm:text-[10px] leading-tight text-[#9999AD]">
+                            {m.labelAr}
+                          </div>
                         </div>
                       ))}
                     </div>
                   </div>
 
                   {/* Stack & Action Footer */}
-                  <div className="mt-6 space-y-4 border-t border-white/[0.08] pt-4">
+                  <div className="mt-4 sm:mt-6 space-y-3 sm:space-y-4 border-t border-white/[0.08] pt-3 sm:pt-4">
                     <div className="flex flex-wrap gap-1.5" dir="ltr">
                       {project.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] text-[#F7F7FF]/85"
+                          className="rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 sm:px-2.5 font-mono text-[9px] sm:text-[10px] text-[#F7F7FF]/85"
                         >
                           {tech}
                         </span>
@@ -273,12 +275,12 @@ export function WorkSection() {
                     </div>
 
                     <div className="flex items-center justify-between gap-3">
-                      <span className="inline-flex items-center gap-2 text-xs font-bold text-[#00C8FF] group-hover:underline">
-                        <Layers className="h-4 w-4" />
+                      <span className="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold text-[#00C8FF] group-hover:underline">
+                        <Layers className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                         <span>استعراض الملف المعماري</span>
                       </span>
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-[#F7F7FF] transition-colors group-hover:border-[#00C8FF] group-hover:bg-[#2563FF]">
-                        <ArrowUpLeft className="h-4 w-4" />
+                      <span className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] text-[#F7F7FF] transition-colors group-hover:border-[#00C8FF] group-hover:bg-[#2563FF]">
+                        <ArrowUpLeft className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                       </span>
                     </div>
                   </div>

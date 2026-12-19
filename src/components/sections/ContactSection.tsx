@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Copy, Mail, MessageCircle, Send, ArrowUpLeft } from 'lucide-react';
+import { Check, Copy, Loader2, Mail, MessageCircle, Send, ArrowUpLeft } from 'lucide-react';
 import { DEVELOPER_PROFILE } from '../../data/portfolio';
 import { MagneticButton } from '../motion/MagneticButton';
 import { SplitText } from '../motion/SplitText';
@@ -9,7 +9,9 @@ export function ContactSection() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [brief, setBrief] = useState('');
+  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleCopyEmail = async () => {
     try {
@@ -21,16 +23,69 @@ export function ContactSection() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const formspreeId = import.meta.env.VITE_FORMSPREE_ID?.trim() || 'xgayldok';
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !brief.trim()) return;
-    setSent(true);
-    setTimeout(() => {
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedBrief = brief.trim();
+    if (!trimmedName || !trimmedEmail || !trimmedBrief || sending) return;
+
+    if (!formspreeId) {
+      setError(
+        'خدمة الإرسال التلقائي غير مفعّلة بعد (ينقص VITE_FORMSPREE_ID). يمكنك الإرسال مباشرة عبر تطبيق البريد أو واتساب.'
+      );
+      return;
+    }
+
+    setSending(true);
+    setError(null);
+
+    try {
+      const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          message: trimmedBrief,
+          _replyto: trimmedEmail,
+          _subject: `رسالة مشروع جديدة من ${trimmedName}`,
+        }),
+      });
+
+      const data = (await response.json().catch(() => null)) as
+        | { ok?: boolean; error?: string; errors?: { message?: string }[] }
+        | null;
+
+      if (!response.ok || data?.ok === false) {
+        const apiMessage =
+          data?.errors?.map((err) => err.message).filter(Boolean).join('، ') || data?.error;
+        throw new Error(apiMessage || 'Failed to send message');
+      }
+
+      setSent(true);
       setName('');
       setEmail('');
       setBrief('');
-    }, 300);
+    } catch {
+      setError(
+        'تعذر الإرسال التلقائي حالياً. يمكنك المحاولة مرة أخرى أو الإرسال مباشرة عبر تطبيق البريد.'
+      );
+    } finally {
+      setSending(false);
+    }
   };
+
+  const fallbackMailto = `mailto:${DEVELOPER_PROFILE.email}?subject=${encodeURIComponent(
+    `طلب مشروع من ${name.trim() || 'عميل'}`
+  )}&body=${encodeURIComponent(
+    `الاسم: ${name.trim()}\nالبريد: ${email.trim()}\n\nتفاصيل المشروع:\n${brief.trim()}`
+  )}`;
 
   return (
     <footer
@@ -224,12 +279,34 @@ export function ContactSection() {
                       className="w-full resize-none rounded-xl border border-white/10 bg-[#050508] px-4 py-3 text-sm text-[#F7F7FF] placeholder:text-[#9999AD]/45 focus:border-[#00C8FF] focus:outline-none"
                     />
                   </div>
+                  {error && (
+                    <div className="rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-xs leading-relaxed text-red-200 space-y-2">
+                      <p>{error}</p>
+                      <a
+                        href={fallbackMailto}
+                        className="inline-flex items-center gap-1.5 font-bold text-[#00C8FF] hover:underline"
+                      >
+                        <Mail className="h-3.5 w-3.5" />
+                        <span>إرسال عبر تطبيق البريد إلى {DEVELOPER_PROFILE.email}</span>
+                      </a>
+                    </div>
+                  )}
                   <button
                     type="submit"
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#2563FF] to-[#8B5CF6] px-5 py-3.5 text-sm font-bold text-[#F7F7FF] shadow-[0_0_24px_rgba(37,99,255,0.35)] transition-transform duration-200 hover:scale-[1.01]"
+                    disabled={sending}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#2563FF] to-[#8B5CF6] px-5 py-3.5 text-sm font-bold text-[#F7F7FF] shadow-[0_0_24px_rgba(37,99,255,0.35)] transition-transform duration-200 hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    <Send className="h-4 w-4" />
-                    <span>إرسال النبض الرقمي</span>
+                    {sending ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <span>جاري الإرسال...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="h-4 w-4" />
+                        <span>إرسال النبض الرقمي</span>
+                      </>
+                    )}
                   </button>
                 </form>
               )}
