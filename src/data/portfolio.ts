@@ -56,7 +56,7 @@ export const DEVELOPER_PROFILE = {
   whatsappNumber: '+249125494347',
   whatsappDisplay: '+249125494347',
   githubUrl: 'https://github.com/AbdulramanOmar',
-  linkedinUrl: 'https://www.linkedin.com/in/abdulrahman-omer-26526230a/',
+  linkedinUrl: 'https://www.linkedin.com/in/3kar-omer/',
 };
 
 export const SELECTED_PROJECTS: ProjectItem[] = [
