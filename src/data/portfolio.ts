@@ -151,8 +151,29 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     accent: '#8B5CF6',
   },
   {
-    id: 'cloud-nexus',
+    id: 'premium-stays',
     index: '05',
+    titleAr: 'بريميوم للشقق الفندقية — Premium Stays',
+    titleEn: 'Premium Stays — Luxury Apartments Booking',
+    categoryAr: 'منصة حجز وإدارة الشقق الفندقية الفاخرة',
+    categoryEn: 'HOSPITALITY & BOOKING PLATFORM',
+    year: '2026',
+    descriptionAr:
+      'منصة متكاملة لحجز وإدارة الشقق الفندقية والمجمعات السكنية الفاخرة حول العالم، تضم محرك بحث وتصفية ذكياً حسب الوجهة والتواريخ والميزانية، صفحات تفاصيل تفاعلية للوحدات والأسعار بالليلة، وبوابة لإدارة الحجوزات والإقامات في واجهة عربية سلسة.',
+    impactAr:
+      'تقديم تجربة حجز مباشر موثوقة عبر 5 شاشات رئيسية متكاملة تربط الضيوف بالوحدات والمجمعات الفندقية بسرعة ووضوح.',
+    metrics: [
+      { labelAr: 'الحجز والإقامة', value: 'حجز فوري' },
+      { labelAr: 'الواجهات', value: '5 شاشات' },
+      { labelAr: 'التجربة', value: 'RTL / عربي' },
+    ],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'REST API'],
+    images: ['/projects/booking.jpeg'],
+    accent: '#2563FF',
+  },
+  {
+    id: 'cloud-nexus',
+    index: '06',
     titleAr: 'منظومة تطبيقات الويب المؤسسية',
     titleEn: 'Full-Stack Web Applications',
     categoryAr: 'هندسة منصات سحابية وأنظمة API',
@@ -174,7 +195,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'flipside',
-    index: '06',
+    index: '07',
     titleAr: 'منصة FlipSide للصحة النفسية ',
     titleEn: 'FlipSide — Mental Wellness & Therapy',
     categoryAr: 'منصة صحية ثنائية اللغة ولوحة تحكم',
@@ -194,7 +215,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'lets-joy',
-    index: '07',
+    index: '08',
     titleAr: 'منصة Let\'s Joy للفعاليات والبهجة',
     titleEn: "Let's Joy — Events & Custom Experiences",
     categoryAr: 'منصة فعاليات وطلبات مخصصة',
@@ -214,7 +235,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'myschool',
-    index: '08',
+    index: '09',
     titleAr: 'منصة مدرستي التعليمية',
     titleEn: 'MySchool — Interactive Learning Hub',
     categoryAr: 'منصة تعليم إلكتروني ودورات',
@@ -234,7 +255,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'smart-options',
-    index: '09',
+    index: '10',
     titleAr: 'الخيارات الذكية للمقاولات',
     titleEn: 'Smart Options Contracting',
     categoryAr: 'منصة شركات هندسية ومقاولات',
@@ -254,7 +275,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'citypac',
-    index: '10',
+    index: '11',
     titleAr: 'مصنع مدينة التغليف — CityPac',
     titleEn: 'CityPac Packaging & Custom Store',
     categoryAr: 'متجر صناعي وتخصيص قوالب',
@@ -274,7 +295,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'wathr-alamara',
-    index: '11',
+    index: '12',
     titleAr: 'وثر العمارة للترميم والتنمية',
     titleEn: 'Wathr Al-Amara — Architectural Restoration',
     categoryAr: 'منصة مشاريع عمرانية وتنموية',
