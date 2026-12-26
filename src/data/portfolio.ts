@@ -80,7 +80,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     images: ['/projects/لوحة تحكم المطاعم.jpeg','/projects/rst (1).png','/projects/rst (2).png','/projects/rst (3).png',],
     accent: '#2563FF',
     liveUrl: 'https://restaurant-os.akar.dev',
-    repoUrl: 'https://github.com/akar-dev/restaurant-os',
+    repoUrl: 'https://github.com/AbdulramanOmar/Pos-restaurant',
   },
   {
     id: 'pharmacy-core',
@@ -102,7 +102,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     images: ['/projects/لوحة تحكم صيدليات.jpeg','/projects/pah (1).png','/projects/pah (2).png','/projects/pah (3).png',],
     accent: '#00C8FF',
     liveUrl: 'https://pharmacy-core.akar.dev',
-    repoUrl: 'https://github.com/akar-dev/pharmacy-core',
+    repoUrl: 'https://github.com/AbdulramanOmar/Pos-pharmacy',
   },
   {
     id: 'spikefast-lms',
@@ -124,7 +124,7 @@ export const SELECTED_PROJECTS: ProjectItem[] = [
     images: ['/projects/spikefast (3).jpeg','/projects/spikefast (1).jpeg','/projects/spikefast (2).jpeg'],
     accent: '#8B5CF6',
     liveUrl: 'https://spikefast.ly',
-    repoUrl: 'https://github.com/akar-dev/spikefast-lms',
+    repoUrl: 'https://github.com/AbdulramanOmar/spikefast-lms',
   },
   {
     id: 'shyakatek',
